@@ -19,5 +19,6 @@ for line in file:
                 temp.append(points[vertex-1])
             elif(vertex < 0):
                 temp.append(points[vertex])
+        faces.append(temp)
 print(points)
 print(faces)
