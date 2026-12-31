@@ -2,5 +2,5 @@
 - [x] Connect parser, projector and renderer in either the renderer script or a separate main script
 - [x] Make renderer show points
 - [x] Make renderer draw polygon faces
-- [ ] Add camera to renderer
+- [x] Add camera to renderer
 - [ ] Replace projector with real code

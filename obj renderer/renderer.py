@@ -1,5 +1,6 @@
 import pygame
 import random
+from math import pi, cos, sin
 from tkinter import filedialog
 
 import parser
@@ -15,9 +16,9 @@ centre, points, faces = parser.parse(filepath)
 camPos = (centre[0],centre[1],centre[2])
 camRot = (0,0,0)
 
-points = projector.bulkProject(camPos, camRot, points)
+projected = projector.bulkProject(camPos, camRot, points)
 
-for point in points:
+for point in projected:
     temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
     pygame.draw.circle(temp,(0,0,0),point,2)
     screen.blit(temp,(0,0))
@@ -26,7 +27,7 @@ for point in points:
 for face in faces:
     vertices = []
     for point in face:
-        vertices.append(points[point])
+        vertices.append(projected[point])
     temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
     colour = random.randint(1,255)
     pygame.draw.polygon(temp,(colour,colour,colour),vertices)
@@ -34,6 +35,25 @@ for face in faces:
     pygame.display.flip()
 
 while True:
+    camRot = ((camRot[0]+0.01)%2*pi,camRot[1],camRot[2])
+    camPos = (centre[0]+100*cos(camRot[0]),centre[1]+sin(camRot[0]),centre[2])
+    
+    screen.fill((10,110,210))
+
+    projected = projector.bulkProject(camPos, camRot, points)
+    for point in projected:
+        temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
+        pygame.draw.circle(temp,(0,0,0),point,2)
+        screen.blit(temp,(0,0))
+    for face in faces:
+        vertices = []
+        for point in face:
+            vertices.append(projected[point])
+        temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
+        pygame.draw.polygon(temp,(128,128,128),vertices)
+        screen.blit(temp,(0,0))
+
+    pygame.display.flip()
     for event in pygame.event.get():
         if (event.type == pygame.QUIT):
             quit()
