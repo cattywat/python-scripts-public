@@ -1,14 +1,26 @@
 import pygame
 import random
+from tkinter import filedialog
+
+import parser
+import projector
 
 screen = pygame.display.set_mode((1000,1000))
-
-temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
 screen.fill((random.randint(0,255),random.randint(0,255),random.randint(0,255)))
-pygame.draw.circle(temp,(0,0,0),(500,500),4)
 
-screen.blit(temp,(0,0))
-pygame.display.flip()
+filepath = filedialog.askopenfilename(filetypes=[('Object Files','obj')])
+
+camPos = (0,0,0)
+camRot = (0,0,0)
+
+points, faces = parser.parse(filepath)
+points = projector.bulkProject(camPos, camRot, points)
+
+for point in points:
+    temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
+    pygame.draw.circle(temp,(0,0,0),point,2)
+    screen.blit(temp,(0,0))
+    pygame.display.flip()
 
 while True:
     for event in pygame.event.get():
