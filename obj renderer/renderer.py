@@ -10,10 +10,11 @@ screen.fill((random.randint(0,255),random.randint(0,255),random.randint(0,255)))
 
 filepath = filedialog.askopenfilename(filetypes=[('Object Files','obj')])
 
-camPos = (0,0,0)
+centre, points, faces = parser.parse(filepath)
+
+camPos = (centre[0],centre[1],centre[2])
 camRot = (0,0,0)
 
-points, faces = parser.parse(filepath)
 points = projector.bulkProject(camPos, camRot, points)
 
 for point in points:
