@@ -35,7 +35,7 @@ for face in faces:
     pygame.display.flip()
 
 while True:
-    camRot = ((camRot[0]+0.01)%2*pi,camRot[1],camRot[2])
+    camRot = ((camRot[0]+0.001)%2*pi,camRot[1],camRot[2])
     camPos = (centre[0]+100*cos(camRot[0]),centre[1]+sin(camRot[0]),centre[2])
     
     screen.fill((10,110,210))
@@ -45,13 +45,13 @@ while True:
         temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
         pygame.draw.circle(temp,(0,0,0),point,2)
         screen.blit(temp,(0,0))
-    for face in faces:
-        vertices = []
-        for point in face:
-            vertices.append(projected[point])
-        temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
-        pygame.draw.polygon(temp,(128,128,128),vertices)
-        screen.blit(temp,(0,0))
+    #for face in faces:
+    #    vertices = []
+    #    for point in face:
+    #        vertices.append(projected[point])
+    #    temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
+    #    pygame.draw.polygon(temp,(128,128,128),vertices)
+    #    screen.blit(temp,(0,0))
 
     pygame.display.flip()
     for event in pygame.event.get():
