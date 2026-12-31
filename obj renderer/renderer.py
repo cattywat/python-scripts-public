@@ -22,6 +22,16 @@ for point in points:
     screen.blit(temp,(0,0))
     pygame.display.flip()
 
+for face in faces:
+    vertices = []
+    for point in face:
+        vertices.append(points[point])
+    temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
+    colour = random.randint(1,255)
+    pygame.draw.polygon(temp,(colour,colour,colour),vertices)
+    screen.blit(temp,(0,0))
+    pygame.display.flip()
+
 while True:
     for event in pygame.event.get():
         if (event.type == pygame.QUIT):
