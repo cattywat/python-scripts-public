@@ -16,15 +16,17 @@ def project(camPos, camRot, pointPos):
     angle = atan2(position[0],position[1])
     magnitude = sqrt(position[0]**2+position[2]**2)
     position = (magnitude*sin(angle+camRot[2]), magnitude*cos(angle+camRot[2]), position[2])
-    if(position[2]):
+    if(position[2]>=1):
         #visible
-        return (position[0]+500,position[1]+500)
+        return (position[0]/position[2],position[1]/position[2])
     else:
         #not visible
-        return (position[0]+500,position[1]+500)
+        #return (position[0]+500,position[1]+500)
+        return
 
 def bulkProject(camPos,camRot,points):
     newPoints = []
     for point in points:
-        newPoints.append(project(camPos,camRot,point))
+        if (project(camPos,camRot,point)):
+            newPoints.append(project(camPos,camRot,point))
     return newPoints

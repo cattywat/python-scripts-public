@@ -18,9 +18,9 @@ def parse(filepath):
             for vertex in line.split()[1:]:
                 vertex = int(vertex.split('/')[0])
                 if(vertex > 0):
-                    temp.append(vertex-1)
+                    temp.append(points[vertex-1])
                 elif(vertex < 0):
-                    temp.append(len(points)+vertex)
+                    temp.append(points[vertex])
             faces.append(temp)
     centre = (centre[0]/len(points),centre[1]/len(points),centre[2]/len(points))
     return centre, points, faces

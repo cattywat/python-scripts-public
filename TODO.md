@@ -3,6 +3,7 @@
 - [x] Make renderer show points
 - [x] Make renderer draw polygon faces
 - [x] Add camera to renderer
-- [ ] Replace projector with real code
+- [x] Replace projector with real code
 - [x] Convert absolute position to relative position
-- [ ] Project relative position onto plane
+- [x] Project relative position onto plane
+- [ ] Add faces back in

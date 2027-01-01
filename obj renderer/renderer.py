@@ -20,38 +20,36 @@ projected = projector.bulkProject(camPos, camRot, points)
 
 for point in projected:
     temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
-    pygame.draw.circle(temp,(0,0,0),point,2)
-    screen.blit(temp,(0,0))
-    pygame.display.flip()
-
-for face in faces:
-    vertices = []
-    for point in face:
-        vertices.append(projected[point])
-    temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
-    colour = random.randint(1,255)
-    pygame.draw.polygon(temp,(colour,colour,colour),vertices)
+    pygame.draw.circle(temp,(0,0,0),(500+point[0],500+point[1]),2)
     screen.blit(temp,(0,0))
     pygame.display.flip()
 
 while True:
     camRot = ((camRot[0]+0.001)%2*pi,camRot[1],camRot[2])
-    camPos = (centre[0]+100*cos(camRot[0]),centre[1]+sin(camRot[0]),centre[2])
+    camPos = (centre[0]+1*cos(camRot[0]),centre[1]+1*sin(camRot[0]),centre[2])
     
     screen.fill((10,110,210))
 
     projected = projector.bulkProject(camPos, camRot, points)
     for point in projected:
         temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
-        pygame.draw.circle(temp,(0,0,0),point,2)
+        pygame.draw.circle(temp,(0,0,0),(500+point[0]*400/max(centre),500+point[1]*400/max(centre)),2)
         screen.blit(temp,(0,0))
+    
     #for face in faces:
-    #    vertices = []
-    #    for point in face:
-    #        vertices.append(projected[point])
-    #    temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
-    #    pygame.draw.polygon(temp,(128,128,128),vertices)
-    #    screen.blit(temp,(0,0))
+    #    try:
+    #        vertices = []
+    #        for point in face:
+    #            if(projector.project(camPos,camRot,point)):
+    #                vertices.append(projector.project(camPos,camRot,point))
+    #            else:
+    #                print('a')
+    #                raise ValueError
+    #        temp = pygame.Surface((1000,1000), pygame.SRCALPHA)
+    #        pygame.draw.polygon(temp,(128,128,128),vertices)
+    #        screen.blit(temp,(0,0))
+    #    except ValueError:
+    #        continue
 
     pygame.display.flip()
     for event in pygame.event.get():
